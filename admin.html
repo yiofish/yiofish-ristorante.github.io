@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<title>Menu Manager</title>
+
+<style>
+
+body{font-family:Arial;padding:30px}
+
+input{
+padding:6px;
+margin:4px;
+}
+
+button{
+padding:6px 12px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>YIO Fish Menu Manager</h1>
+
+Categoria
+<input id="cat">
+
+Piatto
+<input id="name">
+
+Prezzo
+<input id="price">
+
+<button onclick="add()">➕ Aggiungi</button>
+
+<pre id="output"></pre>
+
+<script src="menu.js"></script>
+
+<script>
+
+function add(){
+
+let c=document.getElementById("cat").value;
+let n=document.getElementById("name").value;
+let p=document.getElementById("price").value;
+
+if(!menu[c]) menu[c]=[];
+
+menu[c].push({name:n,price:p});
+
+document.getElementById("output").innerText=
+JSON.stringify(menu,null,2);
+
+}
+
+</script>
+
+</body>
+</html>

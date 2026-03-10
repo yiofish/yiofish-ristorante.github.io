@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>YIO Fish Menu</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<h1 class="title">YIO Fish Menu</h1>
+
+<div id="menu" class="menu"></div>
+
+<script src="menu-data.js"></script>
+
+<script>
+
+let container=document.getElementById("menu")
+
+for(let category in menuData){
+
+let box=document.createElement("div")
+
+box.className="category"
+
+let title=document.createElement("h2")
+
+title.innerText=category
+
+box.appendChild(title)
+
+menuData[category].forEach(dish=>{
+
+let row=document.createElement("div")
+
+row.className="item"
+
+row.innerHTML=
+
+"<span>"+dish.name+"</span>"+
+
+"<span>"+dish.price+"</span>"
+
+box.appendChild(row)
+
+})
+
+container.appendChild(box)
+
+}
+
+</script>
+
+</body>
+
+</html>
